@@ -4,6 +4,6 @@
   "compatibility_date": "2025-01-01",
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "d1_databases": [
-    { "binding": "DB", "database_name": "pageant-db", "database_id": "aa7d2fdc-535c-452d-882c-fba686af8dad" }
+    { "binding": "DB", "database_name": "idol-db", "database_id": "08e4ea96-20e9-4692-86ba-16c719eecc94" }
   ]
 }
