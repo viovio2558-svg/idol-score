@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap">
 <style>
 :root{--row:#ffffff;--txt:#9b3a8a;--num:#e0408f;--sc:#d6246e;--top:#ffd166;--m:#9aa3c7}
-html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at 30% 15%,#f79cc6,#e45a9f 55%,#c63a86);color:#fff;font-family:"Prompt",system-ui,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden;background:transparent;color:#fff;font-family:"Prompt",system-ui,sans-serif}
 body.off{background:transparent}
 .cv{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%}
 h1{margin:0;height:100px;line-height:100px;text-align:center;font-size:56px;text-shadow:0 2px 6px rgba(110,10,60,.5)}
@@ -19,6 +19,8 @@ h1{margin:0;height:100px;line-height:100px;text-align:center;font-size:56px;text
 .pend .bar em,.pend .bar i{visibility:hidden}
 .r.o .bar{background:#000;color:#666}.r.o b{background:#222}
 .r.win.show{filter:drop-shadow(0 0 18px var(--top)) drop-shadow(0 3px 3px rgba(110,10,60,.35))}
+.pk{background:radial-gradient(circle at 30% 15%,#f79cc6,#e45a9f 55%,#c63a86)}
+#cv{display:none}
 #ov{opacity:0;transition:opacity .6s linear;pointer-events:none}
 #ov.on{opacity:1}
 .nb{position:absolute;left:0;bottom:80px;width:1180px;height:120px;box-sizing:border-box;display:flex;align-items:center;padding-left:150px;background:linear-gradient(180deg,#fff,#fbe3ef);clip-path:polygon(0 0,calc(100% - 60px) 0,100% 50%,calc(100% - 60px) 100%,0 100%)}
@@ -53,21 +55,21 @@ for(let j=0;j<fn;j+=st){const b=ix.slice(j,j+st);setTimeout(()=>b.forEach(show),
 for(let j=fn;j<N;j++){t+=c.ss*1000+(j==N-1?c.fh*1000:0);const i=ix[j];setTimeout(()=>show(i),t)}
 setTimeout(()=>{busy=0;if(pend){const p=pend;pend=null;apply(p)}},t+1500)}
 function apply(S){if(busy){pend=S;return}if(!S)return;
-S.cfg=Object.assign({fn:4,fs:0.6,sk:5,ss:6,fh:4,elim:'black',pend:'q',per:10,sec:8,unit:'PTS',lo:'up',title:''},S.cfg);S.col=Object.assign({row:'#ffffff',txt:'#9b3a8a',num:'#e0408f',sc:'#d6246e',top:'#ffd166'},S.col);
-const L=S.live||{m:''};document.body.classList.toggle('off',!!S.hide||L.m=='lineup');['row','txt','num','sc','top'].forEach(k=>ov.style.setProperty('--'+k,S.col[k]));
+S.cfg=Object.assign({fn:4,fs:0.6,sk:5,ss:6,fh:4,elim:'black',pend:'q',bg:'none',per:10,sec:8,unit:'PTS',lo:'up',title:''},S.cfg);S.col=Object.assign({row:'#ffffff',txt:'#9b3a8a',num:'#e0408f',sc:'#d6246e',top:'#ffd166'},S.col);
+const L=S.live||{m:''};document.body.classList.toggle('off',!!S.hide||L.m=='lineup');['row','txt','num','sc','top'].forEach(k=>ov.style.setProperty('--'+k,S.col[k]));cv.classList.toggle('pk',S.cfg.bg=='pink');
 if(S.hide){gen++;lk='';ov.classList.remove('on');setTimeout(()=>{if(!ov.classList.contains('on'))ov.innerHTML=''},700);cv.style.display='none';EL.forEach(e=>e.remove());EL.clear();return}
 if(L.m){cv.style.display='none';if(L.m=='lineup')lineup(S);else{lk='';if(String(L.tok)!==seenL){seenL=String(L.tok);try{localStorage.setItem('idol-live',seenL)}catch(e){}table(S)}}return}
 gen++;ov.classList.remove('on');lk='';
-cv.style.display='';const tok=S.rv&&String(S.rv.tok);
+cv.style.display='block';const tok=S.rv&&String(S.rv.tok);
 if(tok&&tok!==seen){seen=tok;try{localStorage.setItem('idol-seen',tok)}catch(e){}EL.forEach(e=>e.remove());EL.clear();run(S,layout(S,true));return}
 layout(S,false)}
 const unit=S=>S.cfg.unit||'PTS';
 function mk(x,h,left,top,S){const e=document.createElement('div');e.className='r show'+(x.r==1?' win':'');e.innerHTML='<b></b><div class="bar"><span></span><em></em></div>';e.style.setProperty('--h',h+'px');e.style.cssText+=';height:'+h+'px;left:'+left+'px;top:'+top+'px';e.children[0].textContent=x.r;const b=e.children[1].children;b[0].textContent=x.n;b[1].textContent=x.s.toLocaleString()+' '+unit(S);return e}
 function table(S){const g=++gen,c=S.cfg,per=Math.max(1,c.per|0||10),sec=+c.sec||0,A=build(S).filter(x=>!x.o),W=[];for(let i=0;i<A.length;i+=per)W.push(A.slice(i,i+per));if(!W.length)return;if(c.to!='down')W.reverse();
-const h=Math.min(84,Math.floor(900/per)),paint=k=>{ov.innerHTML='';ov.style.fontSize=Math.round(h*.55)+'px';const t=document.createElement('h1');t.textContent=c.title||'';const w=document.createElement('div');w.style.cssText='position:relative;margin:0 auto;width:1808px';W[k].forEach((x,i)=>w.append(mk(x,h,464,i*(h+4),S)));ov.append(t,w)};
+const h=Math.min(84,Math.floor(900/per)),paint=k=>{ov.innerHTML='';ov.classList.toggle('pk',c.bg=='pink');ov.style.fontSize=Math.round(h*.55)+'px';const t=document.createElement('h1');t.textContent=c.title||'';const w=document.createElement('div');w.style.cssText='position:relative;margin:0 auto;width:1808px';W[k].forEach((x,i)=>w.append(mk(x,h,464,i*(h+4),S)));ov.append(t,w)};
 const step=k=>{if(g!==gen)return;ov.classList.remove('on');setTimeout(()=>{if(g!==gen)return;paint(k);requestAnimationFrame(()=>ov.classList.add('on'));if(sec>0)setTimeout(()=>{if(g!==gen)return;if(k+1<W.length)step(k+1);else ov.classList.remove('on')},sec*1000)},k?650:0)};step(0)}
 function lineup(S){const L=S.live,c=S.cfg,A=build(S).filter(x=>!x.o&&(!(L.ids||[]).length||L.ids.includes(x.id)));if(c.lo!='down')A.reverse();const x=A[L.i||0],key=L.tok+':'+(L.i||0);if(key===lk)return;lk=key;const g=++gen,was=ov.classList.contains('on');ov.classList.remove('on');
-setTimeout(()=>{if(g!==gen)return;ov.innerHTML='';if(!x)return;ov.style.fontSize='';ov.innerHTML='<div class="nb"><span></span></div><div class="rp"><div class="dm"><b></b></div><em></em></div>';ov.querySelector('.nb span').textContent=x.n;ov.querySelector('.dm b').textContent=x.r;ov.querySelector('.rp em').textContent=x.s.toLocaleString()+' '+unit(S);requestAnimationFrame(()=>ov.classList.add('on'))},was?650:0)}
+setTimeout(()=>{if(g!==gen)return;ov.innerHTML='';ov.classList.remove('pk');if(!x)return;ov.style.fontSize='';ov.innerHTML='<div class="nb"><span></span></div><div class="rp"><div class="dm"><b></b></div><em></em></div>';ov.querySelector('.nb span').textContent=x.n;ov.querySelector('.dm b').textContent=x.r;ov.querySelector('.rp em').textContent=x.s.toLocaleString()+' '+unit(S);requestAnimationFrame(()=>ov.classList.add('on'))},was?650:0)}
 async function poll(){try{const t=await(await fetch('/api/state',{cache:'no-store',signal:AbortSignal.timeout(6000)})).text();if(t!==last){last=t;apply(JSON.parse(t))}}catch(e){}setTimeout(poll,1500)}
 poll();
 </script></body></html>
