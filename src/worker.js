@@ -22,6 +22,9 @@ export default {
       }
       return J({ error: 'method' }, 405);
     }
-    return env.ASSETS.fetch(req);
+    const r = await env.ASSETS.fetch(req);
+    if (!(r.headers.get('content-type') || '').includes('text/html')) return r;
+    const hd = new Headers(r.headers); hd.set('cache-control', 'no-store');
+    return new Response(r.body, { status: r.status, headers: hd });
   },
 };
