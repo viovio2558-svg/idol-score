@@ -1,75 +1,132 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><title>Idol Score</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>แอดมินคะแนนไอดอล</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap">
 <style>
-:root{--row:#ffffff;--txt:#9b3a8a;--num:#e0408f;--sc:#d6246e;--top:#ffd166;--m:#9aa3c7}
-html,body{margin:0;height:100%;overflow:hidden;background:transparent;color:#fff;font-family:"Prompt",system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#0b1020;--p:#171d36;--l:#2a3358;--t:#f3f4fb;--m:#9aa3c7;--a:#ff4d8d;--g:#ffd166;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 "Prompt",system-ui,sans-serif}
+.w{max-width:920px;margin:auto;padding:14px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.bar a{color:var(--g);margin-left:auto}
+.warn{color:var(--g)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+button{background:var(--p);color:var(--t);border:1px solid var(--l);border-radius:8px;padding:7px 12px;font:inherit;cursor:pointer}
+button.on,button.pri{background:var(--a);border-color:var(--a)}
+button.x{color:#ff8a8a}
+button:disabled{opacity:.4;cursor:default}
+input,select,textarea{background:#0f1530;color:var(--t);border:1px solid var(--l);border-radius:8px;padding:7px 10px;font:inherit;min-width:0}
+textarea{width:100%;box-sizing:border-box;margin-bottom:6px}
+input[type=number]{width:110px}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}
+.row input:not([type=number]){flex:1;min-width:140px}
+.nm{flex:1;min-width:120px}
+.card{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:10px;margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:#0f1530;border:1px solid var(--l);border-radius:20px;padding:3px 10px;cursor:pointer}
+.chip input{margin-right:6px}
+.sb{max-width:1000px;margin:auto}
+.r{position:relative;display:flex;align-items:center;gap:.5em;padding:.25em .7em;margin:.2em 0;border-radius:.4em;background:linear-gradient(90deg,var(--row),color-mix(in srgb,var(--row) 55%,#000));border:1px solid var(--l);color:var(--txt)}
+.r b{width:1.8em;text-align:center;color:var(--num)}
+.r span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r em{font-style:normal;font-weight:600;color:var(--sc)}
+.r.t1,.r.t2,.r.t3{border-color:var(--top)}
+.r i{font-style:normal;font-size:.7em;font-weight:600;min-width:3em;text-align:right}
+.up{color:#4ade80}.dn{color:#ff6b6b}.eq{color:var(--m)}
+.row input[type=color]{flex:none;min-width:0;width:48px;height:34px;padding:2px}
+.scr .sb{padding:20px}
 body.off{background:transparent}
-.cv{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%}
-h1{margin:0;height:100px;line-height:100px;text-align:center;font-size:56px;text-shadow:0 2px 6px rgba(110,10,60,.5)}
-#bd{position:relative;margin:0 auto;width:1808px}
-.r{position:absolute;display:flex;width:880px;box-sizing:border-box;filter:drop-shadow(0 3px 3px rgba(110,10,60,.35));transition:left .9s ease,top .9s ease,opacity .35s,transform .35s;opacity:0;transform:translateY(24px)}
-.r.show{opacity:1;transform:none}
-.r b{position:relative;z-index:2;flex:none;width:22%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;text-shadow:0 1px 2px rgba(90,0,50,.5);background:linear-gradient(90deg,color-mix(in srgb,var(--num) 65%,#000),var(--num));clip-path:polygon(0 0,calc(100% - var(--h)*.4) 0,100% 50%,calc(100% - var(--h)*.4) 100%,0 100%)}
-.bar{flex:1;display:flex;align-items:center;gap:.4em;padding:0 calc(var(--h)*.6) 0 calc(var(--h)*.7);margin-left:calc(var(--h)*-.4);background:linear-gradient(180deg,var(--row),color-mix(in srgb,var(--row) 88%,#e8a0c8));clip-path:polygon(0 0,calc(100% - var(--h)*.4) 0,100% 50%,calc(100% - var(--h)*.4) 100%,0 100%);color:var(--txt);font-weight:700}
-.bar span{flex:1;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar em{font-style:normal;color:var(--sc);font-size:.85em}
-.bar i{font-style:normal;font-size:.65em}
-.up{color:#16a34a}.dn{color:#dc2626}.eq{color:#9a8aa0}
-.pend .bar em,.pend .bar i{visibility:hidden}
-.r.o .bar{background:#000;color:#666}.r.o b{background:#222}
-.r.win.show{filter:drop-shadow(0 0 18px var(--top)) drop-shadow(0 3px 3px rgba(110,10,60,.35))}
-.pk{background:radial-gradient(circle at 30% 15%,#f79cc6,#e45a9f 55%,#c63a86)}
-#cv{display:none}
-#ov{opacity:0;transition:opacity .6s linear;pointer-events:none}
-#ov.on{opacity:1}
-.nb{position:absolute;left:0;bottom:80px;width:1180px;height:120px;box-sizing:border-box;display:flex;align-items:center;padding-left:150px;background:linear-gradient(180deg,#fff,#fbe3ef);clip-path:polygon(0 0,calc(100% - 60px) 0,100% 50%,calc(100% - 60px) 100%,0 100%)}
-.nb::before{content:"";position:absolute;left:0;top:0;bottom:0;width:90px;background:linear-gradient(90deg,color-mix(in srgb,var(--num) 65%,#000),var(--num))}
-.nb span{font-size:64px;font-weight:700;color:var(--txt)}
-.rp{position:absolute;right:70px;bottom:80px;width:520px;height:600px;background:linear-gradient(160deg,color-mix(in srgb,var(--num) 60%,#fff),var(--num) 55%,color-mix(in srgb,var(--num) 65%,#000));clip-path:polygon(60px 0,100% 0,100% 100%,0 100%)}
-.dm{position:absolute;left:50%;top:110px;width:230px;height:230px;margin-left:-115px;transform:rotate(45deg);border:10px solid #fff;box-sizing:border-box;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center}
-.dm b{transform:rotate(-45deg);font-size:110px;color:#fff;text-shadow:0 2px 6px rgba(90,0,50,.5)}
-.rp em{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:56px;font-weight:700;color:#fff;font-style:normal;text-shadow:0 2px 6px rgba(90,0,50,.5)}
-</style></head><body><div class="cv" id="cv"><h1 id="ti"></h1><div id="bd"></div></div><div class="cv" id="ov"></div>
-<script>
+.cv{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:50% 50%;display:flex;flex-direction:column;align-items:center}
+.cv h1{margin:0;height:100px;line-height:100px;font-size:56px}
+.cols{display:flex;gap:48px}
+.cols>div{width:880px}
+.cv .r{opacity:0;transform:translateY(24px);transition:opacity .35s,transform .35s;margin:0 0 4px;box-sizing:border-box}
+.cv .r.show{opacity:1;transform:none}
+.cv .r.o{background:#000;color:#555;border-color:#222}
+.cv .r.win.show{box-shadow:0 0 40px var(--top);transform:scale(1.03)}
+</style></head><body>
+<div id="root"></div>
+<script type="application/json" id="d">{"hide": true, "nid": 0, "players": [], "rankPts": {"S": 100, "A": 80, "B": 60, "C": 40, "D": 20, "F": 0}, "bonus": 20, "undo": null, "rounds": [{"teams": [], "mvp": []}, {"teams": [], "mvp": []}, {"teams": [], "mvp": []}]}</script>
+<script type="module">
+let PW=localStorage.getItem('idol-pw')||'';
+const D0=JSON.parse(document.getElementById('d').textContent);
+async function getState(){const s=await(await fetch('/api/state',{cache:'no-store'})).json();
+if(!PW){PW=prompt('รหัสผ่านแอดมิน')||'';localStorage.setItem('idol-pw',PW)}
+const ok=(await(await fetch('/api/check',{headers:{'x-pw':PW}})).json()).ok;
+if(!ok){localStorage.removeItem('idol-pw');alert('รหัสผ่านไม่ถูกต้อง');location.reload();await new Promise(()=>{})}
+return s||D0}
+
+const $=s=>document.querySelector(s),root=$('#root'),RK=['S','A','B','C','D','F'];
+const E=(t,p,...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p||{})){if(v===false||v==null)continue;if(a.startsWith('on'))e[a]=v;else if(a==='value')e.value=v;else e.setAttribute(a,v===true?'':v)}for(const c of k.flat())if(c!=null&&c!==false)e.append(c);return e};
 const num=v=>{v=parseFloat(v);return isNaN(v)?0:v};
-const sc=(S,p)=>(S.rankPts[p.rank]||0)+S.rounds.reduce((a,R)=>a+R.teams.reduce((b,t)=>b+(t.m.includes(p.id)?num(t.pts):0),0)+(R.mvp.includes(p.id)?num(S.bonus):0),0)+num(p.vote);
-function build(S){const a=S.players.filter(p=>!p.out).map(p=>({id:p.id,n:p.name,s:sc(S,p)})).sort((x,y)=>y.s-x.s);a.forEach((x,i)=>{x.r=i&&x.s===a[i-1].s?a[i-1].r:i+1});
-const O=S.cfg.elim=='black'?S.players.filter(p=>p.out).map(p=>({id:p.id,n:p.name,s:'',r:'',o:1})):[];return[...a,...O]}
-const EL=new Map(),cv=document.getElementById('cv'),bd=document.getElementById('bd'),ov=document.getElementById('ov');
-let last='',busy=0,pend=null,seen=localStorage.getItem('idol-seen')||'',gen=0,lk='',seenL=localStorage.getItem('idol-live')||'';
-const fit=()=>{const t='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')';cv.style.transform=t;ov.style.transform=t};fit();onresize=fit;
-function count(em,e,x){if(x.o){em.textContent='';e._s=null;return}const f=e._s;e._s=x.s;if(f==null||f===x.s){em.textContent=x.s.toLocaleString();return}
-const t0=performance.now(),tk=n=>{const k=Math.min(1,(n-t0)/1400),q=1-Math.pow(1-k,3);em.textContent=(k<1?Math.round(f+(x.s-f)*q):x.s).toLocaleString();if(k<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)}
-function layout(S,rev){const L=build(S),c=S.cfg,N=L.length,cn=N>14?2:1,rw=Math.ceil(N/cn)||1,h=Math.min(84,Math.floor(900/rw)),P=S.prev;
-['row','txt','num','sc','top'].forEach(k=>cv.style.setProperty('--'+k,S.col[k]));cv.style.fontSize=Math.round(h*.55)+'px';document.getElementById('ti').textContent=c.title||'';
-const keep=new Set(L.map(x=>x.id));for(const[id,e]of EL)if(!keep.has(id)){e.remove();EL.delete(id)}
-const els=L.map((x,i)=>{let e=EL.get(x.id);if(!e){e=document.createElement('div');e.innerHTML='<b></b><div class="bar"><span></span><i></i><em></em></div>';e._s=null;e._pd=rev&&c.pend!='hide'&&!x.o;bd.append(e);EL.set(x.id,e)}
-e.className='r'+(e.classList.contains('show')?' show':'')+(e._pd?' pend':'')+(x.o?' o':'')+(x.r==1?' win':'');e._n=x.n;
-e.style.setProperty('--h',h+'px');e.style.height=h+'px';e.style.left=Math.floor(i/rw)*928+'px';e.style.top=(i%rw)*(h+4)+'px';
-const bs=e.children[1].children;e.children[0].textContent=x.r;bs[0].textContent=e._pd?'???':x.n;const d=P&&P[x.id]&&!x.o?P[x.id]-x.r:null;
-bs[1].textContent=d==null?'':d>0?'\u25b2'+d:d<0?'\u25bc'+(-d):'\u2013';bs[1].className=d>0?'up':d<0?'dn':'eq';count(bs[2],e,x);return e});
-if(!rev||c.pend!='hide')requestAnimationFrame(()=>els.forEach(e=>e.classList.add('show')));return els}
-function run(S,els){busy=1;const c=S.cfg,N=els.length,ix=els.map((_,i)=>i).reverse(),sl=Math.min(c.sk,N),fn=N-sl,st=Math.max(1,+c.fn||1),show=i=>{const e=els[i];e.classList.add('show');if(e._pd){e._pd=0;e.classList.remove('pend');e.children[1].children[0].textContent=e._n}};let t=400;
-for(let j=0;j<fn;j+=st){const b=ix.slice(j,j+st);setTimeout(()=>b.forEach(show),t);t+=c.fs*1000}
-for(let j=fn;j<N;j++){t+=c.ss*1000+(j==N-1?c.fh*1000:0);const i=ix[j];setTimeout(()=>show(i),t)}
-setTimeout(()=>{busy=0;if(pend){const p=pend;pend=null;apply(p)}},t+1500)}
-function apply(S){if(busy){pend=S;return}if(!S)return;
-S.cfg=Object.assign({fn:4,fs:0.6,sk:5,ss:6,fh:4,elim:'black',pend:'q',bg:'none',per:10,sec:8,unit:'PTS',lo:'up',title:''},S.cfg);S.col=Object.assign({row:'#ffffff',txt:'#9b3a8a',num:'#e0408f',sc:'#d6246e',top:'#ffd166'},S.col);
-const L=S.live||{m:''};document.body.classList.toggle('off',!!S.hide||L.m=='lineup');['row','txt','num','sc','top'].forEach(k=>ov.style.setProperty('--'+k,S.col[k]));cv.classList.toggle('pk',S.cfg.bg=='pink');
-if(S.hide){gen++;lk='';ov.classList.remove('on');setTimeout(()=>{if(!ov.classList.contains('on'))ov.innerHTML=''},700);cv.style.display='none';EL.forEach(e=>e.remove());EL.clear();return}
-if(L.m){cv.style.display='none';if(L.m=='lineup')lineup(S);else{lk='';if(String(L.tok)!==seenL){seenL=String(L.tok);try{localStorage.setItem('idol-live',seenL)}catch(e){}table(S)}}return}
-gen++;ov.classList.remove('on');lk='';
-cv.style.display='block';const tok=S.rv&&String(S.rv.tok);
-if(tok&&tok!==seen){seen=tok;try{localStorage.setItem('idol-seen',tok)}catch(e){}EL.forEach(e=>e.remove());EL.clear();run(S,layout(S,true));return}
-layout(S,false)}
-const unit=S=>S.cfg.unit||'PTS';
-function mk(x,h,left,top,S){const e=document.createElement('div');e.className='r show'+(x.r==1?' win':'');e.innerHTML='<b></b><div class="bar"><span></span><em></em></div>';e.style.setProperty('--h',h+'px');e.style.cssText+=';height:'+h+'px;left:'+left+'px;top:'+top+'px';e.children[0].textContent=x.r;const b=e.children[1].children;b[0].textContent=x.n;b[1].textContent=x.s.toLocaleString()+' '+unit(S);return e}
-function table(S){const g=++gen,c=S.cfg,per=Math.max(1,c.per|0||10),sec=+c.sec||0,A=build(S).filter(x=>!x.o),W=[];for(let i=0;i<A.length;i+=per)W.push(A.slice(i,i+per));if(!W.length)return;if(c.to!='down')W.reverse();
-const h=Math.min(84,Math.floor(900/per)),paint=k=>{ov.innerHTML='';ov.classList.toggle('pk',c.bg=='pink');ov.style.fontSize=Math.round(h*.55)+'px';const t=document.createElement('h1');t.textContent=c.title||'';const w=document.createElement('div');w.style.cssText='position:relative;margin:0 auto;width:1808px';W[k].forEach((x,i)=>w.append(mk(x,h,464,i*(h+4),S)));ov.append(t,w)};
-const step=k=>{if(g!==gen)return;ov.classList.remove('on');setTimeout(()=>{if(g!==gen)return;paint(k);requestAnimationFrame(()=>ov.classList.add('on'));if(sec>0)setTimeout(()=>{if(g!==gen)return;if(k+1<W.length)step(k+1);else ov.classList.remove('on')},sec*1000)},k?650:0)};step(0)}
-function lineup(S){const L=S.live,c=S.cfg,A=build(S).filter(x=>!x.o&&(!(L.ids||[]).length||L.ids.includes(x.id)));if(c.lo!='down')A.reverse();const x=A[L.i||0],key=L.tok+':'+(L.i||0);if(key===lk)return;lk=key;const g=++gen,was=ov.classList.contains('on');ov.classList.remove('on');
-setTimeout(()=>{if(g!==gen)return;ov.innerHTML='';ov.classList.remove('pk');if(!x)return;ov.style.fontSize='';ov.innerHTML='<div class="nb"><span></span></div><div class="rp"><div class="dm"><b></b></div><em></em></div>';ov.querySelector('.nb span').textContent=x.n;ov.querySelector('.dm b').textContent=x.r;ov.querySelector('.rp em').textContent=x.s.toLocaleString()+' '+unit(S);requestAnimationFrame(()=>ov.classList.add('on'))},was?650:0)}
-async function poll(){try{const t=await(await fetch('/api/state',{cache:'no-store',signal:AbortSignal.timeout(6000)})).text();if(t!==last){last=t;apply(JSON.parse(t))}}catch(e){}setTimeout(poll,1500)}
-poll();
-</script></body></html>
+let S=await getState(),tab=0,dirty=0,msg='',arm='';try{tab=+sessionStorage.getItem('idol-tab')||0}catch(e){}
+try{const x=sessionStorage.getItem('idol-draft');if(x){S=JSON.parse(x);dirty=1}}catch(e){}
+S.col=Object.assign({row:'#ffffff',txt:'#9b3a8a',num:'#e0408f',sc:'#d6246e',top:'#ffd166'},S.col);S.prev=S.prev||null;S.cfg=Object.assign({fn:4,fs:0.6,sk:5,ss:6,fh:4,elim:'black',pend:'q',bg:'none',per:10,sec:8,unit:'PTS',lo:'up',title:''},S.cfg);
+const nm=id=>(S.players.find(p=>p.id==id)||{}).name||'';
+const sc=p=>(S.rankPts[p.rank]||0)+S.rounds.reduce((a,R)=>a+R.teams.reduce((b,t)=>b+(t.m.includes(p.id)?num(t.pts):0),0)+(R.mvp.includes(p.id)?num(S.bonus):0),0)+num(p.vote);
+function rank(){const a=S.players.filter(p=>!p.out).map(p=>({id:p.id,n:p.name,s:sc(p)})).sort((x,y)=>y.s-x.s);a.forEach((x,i)=>{x.r=i&&x.s===a[i-1].s?a[i-1].r:i+1});return a}
+function board(mx){const a=rank(),fs=Math.max(14,Math.min(mx,Math.floor(560/Math.max(a.length,1))));const C=S.col,P=S.prev;return E('div',{class:'sb',style:'font-size:'+fs+'px;--row:'+C.row+';--txt:'+C.txt+';--num:'+C.num+';--sc:'+C.sc+';--top:'+C.top},...a.map(x=>{const d=P&&P[x.id]?P[x.id]-x.r:null;return E('div',{class:'r'+(x.r<4?' t'+x.r:'')},E('b',0,x.r),E('span',0,x.n),d==null?null:E('i',{class:d>0?'up':d<0?'dn':'eq'},d>0?'▲'+d:d<0?'▼'+(-d):'–'),E('em',0,x.s.toLocaleString()))}))}
+function cnt(rows){const Q=S.prevS;rank().forEach((x,i)=>{const f=Q&&Q[x.id],em=rows[i]&&rows[i].lastChild;if(f==null||f===x.s||!em)return;em.textContent=f.toLocaleString();setTimeout(()=>{const t0=performance.now(),tick=n=>{const k=Math.min(1,(n-t0)/1400),e=1-Math.pow(1-k,3);em.textContent=(k<1?Math.round(f+(x.s-f)*e):x.s).toLocaleString();if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)},700)})}
+function flip(b){const P=S.prev,rows=[...b.children];cnt(rows);if(!P||rows.length<2)return;
+const ids=rank().map(x=>x.id),step=rows[1].offsetTop-rows[0].offsetTop,order=[...ids].sort((x,y)=>(P[x]||999)-(P[y]||999));
+rows.forEach((r,i)=>{r.style.transform='translateY('+(order.indexOf(ids[i])-i)*step+'px)'});void b.offsetWidth;
+setTimeout(()=>rows.forEach(r=>{r.style.transition='transform 1.4s cubic-bezier(.2,.8,.2,1)';r.style.transform='none'}),700)}
+function ch(){try{sessionStorage.setItem('idol-draft',JSON.stringify(S))}catch(e){}dirty=1;clearTimeout(window._at);window._at=setTimeout(save,800);render()}
+const del=(k,f)=>E('button',{class:'x',onclick:()=>{if(arm==k){arm='';f();ch()}else{arm=k;render()}}},arm==k?'ยืนยันลบ?':'ลบ');
+function pl(){const ta=E('textarea',{rows:3,placeholder:'พิมพ์ชื่อ 1 บรรทัดต่อ 1 คน'});
+return E('div',0,ta,E('button',{onclick:()=>{ta.value.split('\n').map(s=>s.trim()).filter(Boolean).forEach(n=>S.players.push({id:++S.nid,name:n,rank:'',vote:0}));ch()}},'เพิ่มผู้เล่น'),
+...S.players.map(p=>E('div',{class:'row'},E('input',{value:p.name,onchange:e=>{p.name=e.target.value;ch()}}),
+E('select',{onchange:e=>{p.rank=e.target.value;ch()}},E('option',{value:''},'ยังไม่มีแรงค์'),...RK.map(k=>{const o=E('option',{value:k},k+' ('+S.rankPts[k]+')');if(p.rank==k)o.selected=true;return o})),
+(()=>{const c=E('input',{type:'checkbox',onchange:e=>{p.out=e.target.checked;ch()}});c.checked=!!p.out;return E('label',{class:'chip'},c,'ตกรอบ')})(),del('p'+p.id,()=>{S.players=S.players.filter(x=>x!==p);S.rounds.forEach(R=>{R.mvp=R.mvp.filter(i=>i!=p.id);R.teams.forEach(t=>t.m=t.m.filter(i=>i!=p.id))})}))))}
+function rd(i){const R=S.rounds[i];
+const chips=arr=>S.players.map(p=>{const c=E('input',{type:'checkbox',onchange:e=>{const k=arr.indexOf(p.id);if(e.target.checked){if(k<0)arr.push(p.id)}else if(k>=0)arr.splice(k,1);ch()}});c.checked=arr.includes(p.id);return E('label',{class:'chip'},c,p.name)});
+return E('div',0,E('button',{onclick:()=>{R.teams.push({name:'ทีม '+(R.teams.length+1),pts:0,m:[]});ch()}},'+ สร้างทีม'),
+...R.teams.map((t,j)=>E('div',{class:'card'},E('div',{class:'row'},E('input',{value:t.name,onchange:e=>{t.name=e.target.value;ch()}}),E('input',{type:'number',value:t.pts,onchange:e=>{t.pts=num(e.target.value);ch()}}),'คะแนน',del('t'+i+j,()=>R.teams.splice(j,1))),E('div',{class:'chips'},...chips(t.m)))),
+E('div',{class:'card'},E('b',0,'MVP (+'+S.bonus+' ต่อคน)'),E('div',{class:'chips'},...chips(R.mvp))))}
+function vt(){const U=S.undo;
+return E('div',0,E('div',{class:'row'},E('button',{disabled:!U,onclick:()=>{const p=S.players.find(x=>x.id==U.id);if(p)p.vote=num(p.vote)-U.amt;S.undo=null;ch()}},U?'ย้อนกลับล่าสุด ('+nm(U.id)+' '+(U.amt>0?'+':'')+U.amt+')':'ย้อนกลับ'),'ช่องซ้าย = โหวตสะสม  ช่องขวา = พิมพ์ยอดที่เพิ่ม แล้วกด + หรือ Enter'),
+...S.players.map(p=>{const a=E('input',{type:'number',placeholder:'+เพิ่ม'});const add=()=>{const v=num(a.value);if(!v)return;p.vote=num(p.vote)+v;S.undo={id:p.id,amt:v};ch()};a.onkeydown=e=>{if(e.key=='Enter')add()};
+return E('div',{class:'row'},E('span',{class:'nm'},p.name),E('input',{type:'number',value:p.vote,onchange:e=>{p.vote=num(e.target.value);ch()}}),a,E('button',{onclick:add},'+'))}))}
+function scr(){const A=rank(),c=S.cfg,O=c.elim=='black'?S.players.filter(p=>p.out):[],L=[...A,...O.map(p=>({n:p.name,s:'',r:'',o:1}))],N=L.length,cn=N>14?2:1,rw=Math.ceil(N/cn)||1,h=Math.min(84,Math.floor(900/rw)),C=S.col,P=S.prev;
+const cv=E('div',{class:'cv',style:'--row:'+C.row+';--txt:'+C.txt+';--num:'+C.num+';--sc:'+C.sc+';--top:'+C.top+';font-size:'+Math.round(h*.55)+'px'}),cols=E('div',{class:'cols'});
+const els=L.map(x=>{const d=P&&P[x.id]?P[x.id]-x.r:null;return E('div',{class:'r'+(x.o?' o':'')+(x.r==1?' win':'')+(x.r>0&&x.r<4?' t'+x.r:''),style:'height:'+h+'px'},E('b',0,x.r),E('span',0,x.n),d==null||x.o?null:E('i',{class:d>0?'up':d<0?'dn':'eq'},d>0?'▲'+d:d<0?'▼'+(-d):'–'),E('em',0,x.o?'':x.s.toLocaleString()))});
+for(let j=0;j<cn;j++)cols.append(E('div',0,...els.slice(j*rw,(j+1)*rw)));
+cv.append(E('h1',0,c.title),cols);root.replaceChildren(cv);
+const fit=()=>{cv.style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'};fit();onresize=fit;
+let seen='';try{seen=sessionStorage.getItem('idol-seen')}catch(e){}
+const tok=S.rv&&String(S.rv.tok),show=e=>e.classList.add('show');
+if(!tok||tok===seen){els.forEach(show);return}
+try{sessionStorage.setItem('idol-seen',tok)}catch(e){}
+const ix=els.map((_,i)=>i).reverse(),sl=Math.min(c.sk,N),fn=N-sl,st=Math.max(1,+c.fn||1);let t=400;
+for(let j=0;j<fn;j+=st){const b=ix.slice(j,j+st);setTimeout(()=>b.forEach(i=>show(els[i])),t);t+=c.fs*1000}
+for(let j=fn;j<N;j++){t+=c.ss*1000+(j==N-1?c.fh*1000:0);const i=ix[j];setTimeout(()=>show(els[i]),t)}}
+function an(){const L=S.live=S.live||{m:'',tok:0,ids:[],i:0},A=rank(),sel=()=>A.filter(x=>!L.ids.length||L.ids.includes(x.id)).length;
+const go=m=>{S.hide=false;L.m=m;L.tok=Date.now();L.i=0;save()},shut=()=>{L.m='';L.i=0;S.hide=true;save()},mv=d=>{L.i=Math.max(0,L.i+d);if(L.i>=sel())shut();else save()};
+const chips=S.players.filter(p=>!p.out).map(p=>{const c=E('input',{type:'checkbox',onchange:e=>{const k=L.ids.indexOf(p.id);if(e.target.checked){if(k<0)L.ids.push(p.id)}else if(k>=0)L.ids.splice(k,1);ch()}});c.checked=L.ids.includes(p.id);return E('label',{class:'chip'},c,p.name)});
+return E('div',0,E('div',{class:'card'},E('b',0,'ไลน์อัพ: ติ๊กคนที่จะประกาศ (ไม่ติ๊กเลย = ทุกคน)'),E('div',{class:'row'},E('button',{onclick:()=>{L.ids=S.players.filter(p=>!p.out).map(p=>p.id);ch()}},'ติ๊กทั้งหมด'),E('button',{onclick:()=>{L.ids=[];ch()}},'ล้าง')),E('div',{class:'chips'},...chips)),
+E('div',{class:'card'},E('div',{class:'row'},E('button',{class:'pri',onclick:()=>go('lineup')},'เริ่มไลน์อัพ'),E('button',{onclick:()=>mv(-1)},'◀ ก่อนหน้า'),E('button',{class:'pri',onclick:()=>mv(1)},'ถัดไป ▶'),L.m=='lineup'?'กำลังประกาศคนที่ '+(L.i+1)+' / '+sel():'')),
+E('div',{class:'card'},E('div',{class:'row'},E('button',{class:'pri',onclick:()=>go('table')},'แสดงตารางคะแนนรวม'),E('button',{onclick:shut},'ปิดประกาศ'),L.m=='table'?'ตารางกำลังแสดง':'')))}
+function backupUI(){const fi=E('input',{type:'file',accept:'.json',onchange:e=>{const f=e.target.files[0];if(f)f.text().then(t=>{try{S=JSON.parse(t);ch()}catch(x){msg='ไฟล์ไม่ถูกต้อง';render()}})}});
+return E('div',{class:'card'},E('b',0,'สำรองข้อมูล'),E('div',{class:'row'},E('button',{onclick:()=>{const a=E('a',{href:URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),download:'idol-backup.json'});document.body.append(a);a.click();a.remove()}},'ดาวน์โหลดไฟล์สำรอง'),'นำเข้า:',fi))}
+function cfgUI(){const f=(k,n,s)=>E('div',{class:'row'},E('input',{type:'number',step:s||1,value:S.cfg[k],onchange:e=>{S.cfg[k]=num(e.target.value);ch()}}),n);
+return E('div',0,backupUI(),E('h3',0,'ประกาศอันดับ'),f('fn','ช่วงเร็ว: ขึ้นทีละกี่อันดับ'),f('fs','ช่วงเร็ว: ห่างกันกี่วินาที',.1),f('sk','ช่วงช้า: กี่อันดับสุดท้าย'),f('ss','ช่วงช้า: ห่างกันกี่วินาที'),f('fh','รอเพิ่มก่อนอันดับ 1 (วินาที)'),E('div',{class:'row'},'พื้นหลังจอ:',E('select',{onchange:e=>{S.cfg.bg=e.target.value;ch()}},...[['none','โปร่งใส (ทับภาพไลฟ์)'],['pink','ชมพูเต็มจอ']].map(([v,t])=>{const o=E('option',{value:v},t);if((S.cfg.bg||'none')==v)o.selected=true;return o}))),E('div',{class:'row'},'ตารางคะแนนรวมเรียงหน้าต่าง:',E('select',{onchange:e=>{S.cfg.to=e.target.value;ch()}},...[['up','จากท้าย → อันดับ 1'],['down','จากอันดับ 1 → ท้าย']].map(([v,t])=>{const o=E('option',{value:v},t);if(S.cfg.to==v)o.selected=true;return o}))),f('per','ตารางคะแนนรวม: แสดงทีละกี่คน'),f('sec','ตารางคะแนนรวม: หน้าต่างละกี่วินาที (0 = ค้างหน้าแรก)',.5),E('div',{class:'row'},E('input',{value:S.cfg.unit||'PTS',placeholder:'หน่วยคะแนน',onchange:e=>{S.cfg.unit=e.target.value;ch()}}),'หน่วยคะแนน'),E('div',{class:'row'},'ไลน์อัพเรียง:',E('select',{onchange:e=>{S.cfg.lo=e.target.value;ch()}},...[['up','จากท้าย → อันดับ 1'],['down','จากอันดับ 1 → ท้าย']].map(([v,t])=>{const o=E('option',{value:v},t);if(S.cfg.lo==v)o.selected=true;return o}))),E('div',{class:'row'},E('input',{value:S.cfg.title,placeholder:'หัวจอ เช่น สรุปคะแนนรอบ 2',onchange:e=>{S.cfg.title=e.target.value;ch()}})),E('div',{class:'row'},'ชื่อที่ยังไม่ประกาศ:',E('select',{onchange:e=>{S.cfg.pend=e.target.value;ch()}},...[['q','ขึ้น ???'],['hide','ซ่อนไว้ก่อน']].map(([v,t])=>{const o=E('option',{value:v},t);if(S.cfg.pend==v)o.selected=true;return o}))),E('div',{class:'row'},'คนตกรอบ:',E('select',{onchange:e=>{S.cfg.elim=e.target.value;ch()}},...[['black','แสดงเป็นแถบดำ'],['hide','ไม่แสดง']].map(([v,t])=>{const o=E('option',{value:v},t);if(S.cfg.elim==v)o.selected=true;return o}))))}
+function cf(){const CL=[['row','สีแถบชื่อ'],['txt','สีชื่อ'],['num','สีป้ายอันดับ'],['sc','สีคะแนน'],['top','สีเรืองแสงอันดับ 1']];return E('div',0,cfgUI(),E('h3',0,'สีของจอ'),...CL.map(([k,n])=>E('div',{class:'row'},E('input',{type:'color',value:S.col[k],onchange:e=>{S.col[k]=e.target.value;ch()}}),n)),E('h3',0,'ลูกศรอันดับ'),E('div',{class:'row'},E('button',{onclick:()=>{S.prev=null;ch()}},'ล้างลูกศร')),E('h3',0,'คะแนนแรงค์ออดิชั่น'),...RK.map(k=>E('div',{class:'row'},E('b',0,k),E('input',{type:'number',value:S.rankPts[k],onchange:e=>{S.rankPts[k]=num(e.target.value);ch()}}))),E('h3',0,'โบนัส MVP (เท่ากันทุกทีม)'),E('div',{class:'row'},E('input',{type:'number',value:S.bonus,onchange:e=>{S.bonus=num(e.target.value);ch()}})))}
+async function save(){msg='กำลังบันทึก…';render();
+const cur=Object.fromEntries(rank().map(x=>[x.id,x.r])),sg=o=>JSON.stringify(o),cs=Object.fromEntries(S.players.map(p=>[p.id,sc(p)]));
+if(!S.hide&&sg(S.pub)!==sg(cur)){if(S.pub)S.prev=S.pub;S.pub=cur}
+if(!S.hide&&sg(S.pubS)!==sg(cs)){if(S.pubS)S.prevS=S.pubS;S.pubS=cs}
+try{const r=await fetch('/api/state',{method:'PUT',headers:{'x-pw':PW,'content-type':'application/json'},body:JSON.stringify(S),signal:AbortSignal.timeout(8000)});
+if(r.ok){dirty=0;msg='บันทึกแล้ว';try{sessionStorage.removeItem('idol-draft')}catch(e){}}else if(r.status==401){localStorage.removeItem('idol-pw');msg='รหัสผ่านไม่ถูกต้อง รีเฟรชแล้วลองใหม่'}else msg='บันทึกไม่สำเร็จ'}catch(e){msg='เน็ตสะดุด กำลังลองใหม่…';clearTimeout(window._at);window._at=setTimeout(save,3000)}render()}
+function render(){
+if(location.hash==='#screen'){document.body.className='scr'+(S.hide?' off':'');if(S.hide){root.replaceChildren();return}scr();return}
+document.body.className='';
+const names=['ผู้เล่น','รอบ 1','รอบ 2','รอบ 3','โหวต','ประกาศ','ตั้งค่า'];
+const F=[pl,()=>rd(0),()=>rd(1),()=>rd(2),vt,an,cf];
+root.replaceChildren(E('div',{class:'w'},
+E('div',{class:'bar'},E('button',{class:'pri',onclick:save},'บันทึก & อัปเดตจอ'),E('button',{class:S.hide?'pri':'',onclick:()=>{S.hide=!S.hide;save()}},S.hide?'แสดงจอ':'ซ่อนจอ'),E('span',{class:S.hide?'warn':''},S.hide?'● จอถูกซ่อนอยู่':'● จอกำลังแสดง'),E('span',{class:dirty?'warn':''},dirty?(S.hide?'มีแก้ไขที่ยังไม่บันทึก':'กำลังอัปเดตจอ…'):msg),E('button',{onclick:()=>{S.rv={tok:Date.now()};S.hide=false;save()}},'เริ่มประกาศ'),E('a',{href:'/screen',target:'_blank'},'ดูจอแสดงผล')),
+E('div',{class:'tabs'},...names.map((n,i)=>E('button',{class:i==tab?'on':'',onclick:()=>{tab=i;arm='';try{sessionStorage.setItem('idol-tab',i)}catch(e){}render()}},n))),
+F[tab](),E('h3',0,'อันดับตอนนี้'),board(22)))}
+addEventListener('hashchange',render);
+render();
+</script>
+</body></html>
